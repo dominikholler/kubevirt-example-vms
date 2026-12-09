@@ -4,7 +4,7 @@
 # Provide per-VM OOBE settings through unattend.xml on a sysprep volume when cloning.
 #
 # From the repository root:
-#   oc apply -n default -f vms/windows11-installer.yaml
+#   oc apply -f vms/windows11-installer.yaml
 #
 # For another namespace, also update the golden-image DataSource's source PVC namespace below.
 # For more VMs in the same namespace, give the VM, DataVolumes, ConfigMap, and golden-image DataSource unique names.
@@ -14,6 +14,7 @@ apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
   name: windows11-installer
+  namespace: default
 spec:
   dataVolumeTemplates:
     - metadata:
@@ -85,6 +86,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: windows11-autounattend
+  namespace: default
 data:
   # Windows Setup answer file: installs Windows, runs post-install.ps1 in audit mode, generalizes.
   autounattend.xml: |
@@ -248,6 +250,7 @@ apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataSource
 metadata:
   name: windows11-golden-image
+  namespace: default
   labels:
     template.kubevirt.io/architecture: amd64
     instancetype.kubevirt.io/default-instancetype: u1.large

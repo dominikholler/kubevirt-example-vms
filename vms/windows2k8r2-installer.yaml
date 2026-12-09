@@ -1,7 +1,7 @@
 # Windows Server 2008 R2 Standard (Full), x64, SP1, installed unattended.
 # Apply from the repository root (requires CDI and the openshift-virtualization-os-images namespace):
 #
-#   oc apply -n default -f vms/windows2k8r2-installer.yaml
+#   oc apply -f vms/windows2k8r2-installer.yaml
 #
 # Includes the Windows ISO import and the same pinned legacy VirtIO container disk (v1.4.0-2)
 # as the Server 2008 SP2 examples. Its 2k8R2 driver files match the tested 1.9.12 ISO.
@@ -23,6 +23,7 @@ apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
   name: windows2k8r2-installer
+  namespace: default
 spec:
   dataVolumeTemplates:
     - metadata:
@@ -96,6 +97,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: windows2k8r2-autounattend
+  namespace: default
 data:
   autounattend.xml: |
     <?xml version="1.0" encoding="utf-8"?>
@@ -452,6 +454,7 @@ apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataSource
 metadata:
   name: windows2k8r2-golden-image
+  namespace: default
   labels:
     template.kubevirt.io/architecture: amd64
 spec:

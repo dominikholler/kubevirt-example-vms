@@ -21,7 +21,8 @@ image and shut the VM down, ready to be cloned.
 
 Apply a manifest from the repository root. It defines objects in two namespaces: the
 installation ISO import and DataSources in `openshift-virtualization-os-images`, and the
-VM, answer ConfigMap, and golden-image DataSource in the current namespace.
+VM, answer ConfigMap, and golden-image DataSource in `default`. To use other namespaces, rewrite
+both with `sed` as shown in [`AGENTS.md`](AGENTS.md).
 
 ```sh
 oc apply -f vms/windows2k12r2-installer.yaml

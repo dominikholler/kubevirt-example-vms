@@ -43,8 +43,8 @@ container ships agent 110.2.3, which connects on both OSes.
 Apply the manifests from the repository root:
 
 ```sh
-oc apply -n default -f vms/windows2k12-installer.yaml
-oc apply -n default -f vms/windows2k12r2-installer.yaml
+oc apply -f vms/windows2k12-installer.yaml
+oc apply -f vms/windows2k12r2-installer.yaml
 ```
 
 Press a key in VNC if the installation DVD requests it. Setup injects `viostor` in WinPE and
