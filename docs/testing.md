@@ -133,10 +133,10 @@ that cloned the golden DataSource into an 80 GiB root disk, booted to the Server
 desktop, applied the shared `windows2k12r2-answer` ConfigMap, obtained 10.0.2.2/24, and
 connected the guest agent. The test VM and template objects were removed afterwards.
 
-For a server-side validation in your intended namespace:
+For a server-side validation:
 
 ```sh
-oc apply --dry-run=server -n default -f vms/
+oc apply --dry-run=server -f vms/
 ```
 
 Follow each installer manifest's header to apply it. Supply per-VM credentials through the

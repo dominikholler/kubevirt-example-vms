@@ -99,9 +99,9 @@ with the Microsoft-signed drivers tested here.
 Apply the manifests from the repository root:
 
 ```sh
-oc apply -n default -f vms/windows2k8sp2-x64-installer.yaml
-oc apply -n default -f vms/windows2k8sp2-x86-installer.yaml
-oc apply -n default -f vms/windows2k8r2-installer.yaml
+oc apply -f vms/windows2k8sp2-x64-installer.yaml
+oc apply -f vms/windows2k8sp2-x86-installer.yaml
+oc apply -f vms/windows2k8r2-installer.yaml
 ```
 
 Each manifest also defines the Windows image import and its DataSources in

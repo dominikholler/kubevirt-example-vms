@@ -2,7 +2,7 @@
 # Includes the shared Windows Server 2025 ISO import below.
 # For more VMs, change all "windows2k25-installer" names, or use separate namespaces.
 #
-#   oc apply -n default -f vms/windows2k25-installer.yaml
+#   oc apply -f vms/windows2k25-installer.yaml
 #
 # The first boot stops at "Press any key to boot from CD or DVD": press a key in the VNC console.
 # Supply the Administrator password and other per-VM settings at clone creation; see docs/cloning.md.
@@ -10,6 +10,7 @@ apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
   name: windows2k25-installer
+  namespace: default
 spec:
   dataVolumeTemplates:
     - metadata:
@@ -81,6 +82,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: windows2k25-autounattend
+  namespace: default
 data:
   # Windows Setup answer file: installs Windows, runs post-install.ps1 in audit mode, generalizes.
   autounattend.xml: |
@@ -277,6 +279,7 @@ apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataSource
 metadata:
   name: windows2k25-golden-image
+  namespace: default
   labels:
     template.kubevirt.io/architecture: amd64
     instancetype.kubevirt.io/default-instancetype: u1.large
