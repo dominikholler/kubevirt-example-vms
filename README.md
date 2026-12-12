@@ -28,9 +28,12 @@ both with `sed` as shown in [`AGENTS.md`](AGENTS.md).
 oc apply -f vms/windows2k12r2-installer.yaml
 ```
 
-Press a key once in the VNC console when the DVD asks. Wait for the VM to shut down after
-generalization before cloning its golden-image DataSource. The example answers in
-[`unattend/`](unattend/) are starting points for clones.
+Press a key once in the VNC console when the DVD asks (UEFI guests such as Windows 11 and Server
+2025 show `Press any key to boot from CD or DVD` for ~5 s, whereas BIOS guests need no input; see
+[Hyper-V generation 2 virtual machines – part 9](https://learn.microsoft.com/en-us/archive/blogs/jhoward/hyper-v-generation-2-virtual-machines-part-9)
+for background on UEFI ISO boot prompts). Wait for the VM to shut down after generalization before
+cloning its golden-image DataSource. The example answers in [`unattend/`](unattend/) are starting
+points for clones.
 
 ## Templates
 
