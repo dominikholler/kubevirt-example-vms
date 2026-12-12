@@ -109,8 +109,9 @@ Each manifest also defines the Windows image import and its DataSources in
 objects whose namespace differs from the one on the command line, or split those objects
 out; the VM and ConfigMap land in the current namespace either way.
 
-Press a key in VNC if the installation DVD requests it. Setup injects `viostor` in WinPE
-and `NetKVM` during offline servicing. The driver script then locates the driver CD by its
+Because these BIOS guests start with a blank disk, they boot straight from the installation DVD
+without prompting (only press a key in VNC if a non-blank disk triggers the prompt). Setup
+injects `viostor` in WinPE and `NetKVM` during offline servicing. The driver script then locates the driver CD by its
 contents, checks catalog signatures, trusts only already-validated publishers, and runs
 legacy `pnputil -i -a` to install the remaining drivers online. A package that Setup
 staged during offline servicing counts as installed when the guest cannot verify its

@@ -4,8 +4,8 @@ A collection of practical, unattended Windows VM installation examples for KubeV
 Each example demonstrates how to install Windows, configure VirtIO drivers, generalize the installation and publish
 a reusable golden image for cloning. Each manifest
 imports its installation ISO, creates a golden-image DataSource, and installs Windows without
-interaction except for a single key press at the DVD prompt. The installers generalize the
-image and shut the VM down, ready to be cloned.
+interaction (apart from a single key press at the UEFI DVD prompt on Windows 11 and Server 2025).
+The installers generalize the image and shut the VM down, ready to be cloned.
 
 | Installer | Template | Guest | Media |
 | --- | --- | --- | --- |
@@ -28,12 +28,13 @@ both with `sed` as shown in [`AGENTS.md`](AGENTS.md).
 oc apply -f vms/windows2k12r2-installer.yaml
 ```
 
-Press a key once in the VNC console when the DVD asks (UEFI guests such as Windows 11 and Server
-2025 show `Press any key to boot from CD or DVD` for ~5 s, whereas BIOS guests need no input; see
+BIOS guests boot straight from the installation ISO on a blank disk with no input. UEFI guests
+(Windows 11 and Server 2025) prompt `Press any key to boot from CD or DVD` for ~5 s, so press a
+key once in the VNC console immediately (see
 [Hyper-V generation 2 virtual machines – part 9](https://learn.microsoft.com/en-us/archive/blogs/jhoward/hyper-v-generation-2-virtual-machines-part-9)
-for background on UEFI ISO boot prompts). Wait for the VM to shut down after generalization before
-cloning its golden-image DataSource. The example answers in [`unattend/`](unattend/) are starting
-points for clones.
+for background on why UEFI Windows ISOs prompt while BIOS does not on a blank disk). Wait for the VM
+to shut down after generalization before cloning its golden-image DataSource. The example answers
+in [`unattend/`](unattend/) are starting points for clones.
 
 ## Templates
 

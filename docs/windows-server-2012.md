@@ -47,8 +47,9 @@ oc apply -f vms/windows2k12-installer.yaml
 oc apply -f vms/windows2k12r2-installer.yaml
 ```
 
-Press a key in VNC if the installation DVD requests it. Setup injects `viostor` in WinPE and
-`NetKVM` during offline servicing, so the disk is visible and the network is available in
+Because these BIOS guests start with a blank disk, they boot straight from the installation DVD
+without prompting (only press a key in VNC if a non-blank disk triggers the prompt). Setup
+injects `viostor` in WinPE and `NetKVM` during offline servicing, so the disk is visible and the network is available in
 audit mode. The driver script then locates the driver CD by its contents, checks catalog
 signatures, trusts only already-validated publishers, and installs every matching package with
 the legacy `pnputil -i -a` syntax, which Server 2012 R2 and earlier require. The QEMU guest

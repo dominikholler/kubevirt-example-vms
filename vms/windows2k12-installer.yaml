@@ -5,7 +5,7 @@
 #
 # Includes the Windows ISO import (Microsoft evaluation media) and the modern VirtIO
 # container disk (v4.22). Details and media notes: docs/windows-server-2012.md.
-# At "Press any key to boot from CD or DVD", press a key once in the VNC console.
+# BIOS guest: boots from the installation DVD automatically on a blank disk (no key press needed).
 # Setup installs drivers and the guest agent, then Sysprep generalizes and shuts down.
 # Clone the root disk only after that shutdown; the DataSource itself is not a completion signal.
 # Attach a separate sysprep Secret containing your unattend.xml when creating each clone.
