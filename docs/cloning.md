@@ -18,6 +18,9 @@ settings as needed. These files are never attached to the installers.
 | --- | --- |
 | `windows11-golden-image` | [`windows11.xml`](../unattend/windows11.xml) |
 | `windows2k25-golden-image` | [`windows2k25.xml`](../unattend/windows2k25.xml) |
+| `windows2k22-golden-image` | [`windows2k22.xml`](../unattend/windows2k22.xml) |
+| `windows2k19-golden-image` | [`windows2k19.xml`](../unattend/windows2k19.xml) |
+| `windows2k16-golden-image` | [`windows2k16.xml`](../unattend/windows2k16.xml) |
 | `windows2k8sp2-x64-golden-image` | [`windows2k8sp2-x64.xml`](../unattend/windows2k8sp2-x64.xml) |
 | `windows2k8sp2-x86-golden-image` | [`windows2k8sp2-x86.xml`](../unattend/windows2k8sp2-x86.xml) |
 | `windows2k8r2-golden-image` | [`windows2k8r2.xml`](../unattend/windows2k8r2.xml) |
@@ -109,7 +112,8 @@ spec:
               name: my-windows-answer
 ```
 
-For Server 2025, use its DataSource and the `windows.2k25.virtio` preference. For Server 2012
+For Server 2016 through Server 2025, use their DataSources and the matching
+`windows.2k16.virtio` through `windows.2k25.virtio` preferences. For Server 2012
 and Server 2012 R2, use `windows.2k12.virtio` and `u1.large`. For Server 2008
 and Server 2008 R2, use `windows.2k8.virtio` and choose `u1.large` for x64 or `u1.small` for
 the x86 Server 2008 SP2 example.

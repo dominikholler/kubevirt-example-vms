@@ -4,13 +4,16 @@ A collection of practical, unattended Windows VM installation examples for KubeV
 Each example demonstrates how to install Windows, configure VirtIO drivers, generalize the installation and publish
 a reusable golden image for cloning. Each manifest
 imports its installation ISO, creates a golden-image DataSource, and installs Windows without
-interaction (apart from a single key press at the UEFI DVD prompt on Windows 11 and Server 2025).
+interaction (apart from a single key press at the UEFI DVD prompt on Windows 11 and Server 2016 and later).
 The installers generalize the image and shut the VM down, ready to be cloned.
 
 | Installer | Template | Guest | Media |
 | --- | --- | --- | --- |
 | [`vms/windows11-installer.yaml`](vms/windows11-installer.yaml) | [`templates/windows11-vm.yaml`](templates/windows11-vm.yaml) | Windows 11 Pro 25H2, x64 | Microsoft consumer ISO |
 | [`vms/windows2k25-installer.yaml`](vms/windows2k25-installer.yaml) | [`templates/windows2k25-vm.yaml`](templates/windows2k25-vm.yaml) | Windows Server 2025, x64 | Microsoft evaluation ISO |
+| [`vms/windows2k22-installer.yaml`](vms/windows2k22-installer.yaml) | [`templates/windows2k22-vm.yaml`](templates/windows2k22-vm.yaml) | Windows Server 2022, x64 | Microsoft evaluation ISO |
+| [`vms/windows2k19-installer.yaml`](vms/windows2k19-installer.yaml) | [`templates/windows2k19-vm.yaml`](templates/windows2k19-vm.yaml) | Windows Server 2019, x64 | Microsoft evaluation ISO |
+| [`vms/windows2k16-installer.yaml`](vms/windows2k16-installer.yaml) | [`templates/windows2k16-vm.yaml`](templates/windows2k16-vm.yaml) | Windows Server 2016, x64 | Microsoft evaluation ISO |
 | [`vms/windows2k8sp2-x64-installer.yaml`](vms/windows2k8sp2-x64-installer.yaml) | [`templates/windows2k8sp2-x64-vm.yaml`](templates/windows2k8sp2-x64-vm.yaml) | Windows Server 2008 SP2 Standard, x64 | MSDN ISO |
 | [`vms/windows2k8sp2-x86-installer.yaml`](vms/windows2k8sp2-x86-installer.yaml) | [`templates/windows2k8sp2-x86-vm.yaml`](templates/windows2k8sp2-x86-vm.yaml) | Windows Server 2008 SP2 Standard, x86 | MSDN ISO |
 | [`vms/windows2k8r2-installer.yaml`](vms/windows2k8r2-installer.yaml) | [`templates/windows2k8r2-vm.yaml`](templates/windows2k8r2-vm.yaml) | Windows Server 2008 R2 Standard, x64 | MSDN ISO |
@@ -29,7 +32,7 @@ oc apply -f vms/windows2k12r2-installer.yaml
 ```
 
 BIOS guests boot straight from the installation ISO on a blank disk with no input. UEFI guests
-(Windows 11 and Server 2025) prompt `Press any key to boot from CD or DVD` for ~5 s, so press a
+(Windows 11 and Server 2016 and later) prompt `Press any key to boot from CD or DVD` for ~5 s, so press a
 key once in the VNC console immediately (see
 [Hyper-V generation 2 virtual machines – part 9](https://learn.microsoft.com/en-us/archive/blogs/jhoward/hyper-v-generation-2-virtual-machines-part-9)
 for background on why UEFI Windows ISOs prompt while BIOS does not on a blank disk). Wait for the VM
