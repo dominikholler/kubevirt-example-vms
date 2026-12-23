@@ -7,20 +7,35 @@ The Server 2008 R2, Server 2012, and Server 2012 R2 examples were added and vali
 2026-11-26 on another cluster built from the same versions and storage class, using
 namespace `default`.
 
-**All seven examples passed the installer and clone checks below.** A running VMI alone
+**All ten examples passed the installer and clone checks below.** A running VMI alone
 is not considered a passing test.
+
+The Windows Server 2016, 2019, and 2022 examples were added on 2026-12-23 following the
+validated Server 2025 flow, with their evaluation ISOs verified against the image indexes
+and editions referenced in the answer files. They were validated the same day on an
+OpenShift 5.0.6 cluster (OpenShift Virtualization 5.0.2, KubeVirt 1.9.1, Kubernetes 1.36.7,
+`managed-csi` Azure storage, namespace `default`). Their first run aborted at
+"Setup is starting" with "Windows cannot find the Microsoft Software License Terms" on all
+three guests: the answer files had carried over the empty `<ProductKey><Key/></ProductKey>`
+from the Server 2025 file, which this evaluation media rejects. After removing the
+ProductKey element, matching the validated Server 2012 answers, all three installed,
+generalized, and shut down unattended, and their clones passed the checks below.
 
 | Example | Observed result |
 | --- | --- |
 | Server 2025 installer | Passed native generalization and shutdown, creation-time answer, 80 GiB GPT clone expansion, DHCP, guest-agent checks, and device checks. |
 | Windows 11 installer | Passed offline WinPE installation, native generalization and shutdown, creation-time answer, 80 GiB GPT clone expansion, DHCP, guest-agent checks, and device checks. |
+| Server 2016 installer | Passed fresh installation of Standard Evaluation (Desktop Experience) after removing the empty ProductKey, native generalization and shutdown, template creation-time answer, 80 GiB GPT clone expansion, DHCP on the masquerade network, and guest-agent 110.2.3 checks. |
+| Server 2019 installer | Passed fresh installation of Standard Evaluation (Desktop Experience) after removing the empty ProductKey, native generalization and shutdown, template creation-time answer, 80 GiB GPT clone expansion, DHCP on the masquerade network, and guest-agent 110.2.3 checks. |
+| Server 2022 installer | Passed fresh installation of Standard Evaluation (Desktop Experience) after removing the empty ProductKey, native generalization and shutdown, template creation-time answer, 80 GiB GPT clone expansion, DHCP on the masquerade network, and guest-agent 110.2.3 checks, on the vTPM-bearing preference. |
 | Server 2008 SP2 x64 | Passed fresh installation with the cluster preference and modern VirtIO, rename-only Sysprep, creation-time answer, 80 GiB expansion, DHCP, agent 7.6.2, PowerShell 2.0, and KMDF 1.9. |
 | Server 2008 SP2 x86 | Passed fresh installation with the cluster preference and modern VirtIO, rename-only Sysprep, creation-time answer, 80 GiB expansion, DHCP, agent 7.6.2, PowerShell 2.0, and KMDF 1.9. |
 | Server 2008 R2 x64 | Passed fresh installation with the cluster preference and modern VirtIO, audit-mode driver install (8 installed, `viostor` already bound, `NetKVM` staged by Setup, 0 skipped/failed), native generalization, creation-time answer, 80 GiB expansion, DHCP, agent 7.6.2, and the VirtIO tablet. |
 | Server 2012 x64 | Passed fresh installation of Standard (Full) with the cluster preference and modern VirtIO, audit-mode driver install on the modern media (10 installed, `NetKVM` and `viostor` already bound, 0 skipped/failed), native generalization, creation-time answer, 80 GiB expansion, DHCP, and agent 110.2.3. |
 | Server 2012 R2 x64 | Passed fresh installation of Standard (Full) with the cluster preference and modern VirtIO, audit-mode driver install on the modern media (11 installed, `NetKVM` and `viostor` already bound, 0 skipped/failed), native generalization, creation-time answer, 80 GiB expansion, DHCP, and agent 110.2.3. |
 
-All seven installer manifests pass YAML/XML parsing and Kubernetes server-side dry-run validation.
+All seven November installer manifests pass YAML/XML parsing and Kubernetes server-side
+dry-run validation; the 2016, 2019, and 2022 manifests were applied to the December cluster.
 All Windows ISO imports succeeded. Modern driver images and the pinned legacy driver image
 pulled successfully. VSOCK is absent; no cluster-wide VSOCK feature gate was enabled.
 
@@ -46,6 +61,10 @@ pulled successfully. VSOCK is absent; no cluster-wide VSOCK feature gate was ena
   return-code semantics:
   0 continues, 1 reboots before the next command, and 2 reboots and repeats the command.
   The scripts return 3 on failure so Setup stops for inspection instead of generalizing.
+  The auditUser wrapper also returns 3 when no drive carries the post-install script —
+  the `for` scan must stay wrapped in parentheses so the check runs once after the loop
+  instead of on every drive — so a missing script cannot silently generalize an image
+  without the VirtIO tools and guest agent.
 - Rename the cached `Panther\unattend.xml` to `unattend.install.xml` before Sysprep. Supply a separate `unattend.xml` when creating
   each clone, as described in [cloning.md](cloning.md).
 - Use Windows Setup's native `Generalize` block for Server 2008 R2 and later, including the
@@ -75,6 +94,10 @@ pulled successfully. VSOCK is absent; no cluster-wide VSOCK feature gate was ena
   and keep its VirtIO tablet enabled, because the pinned media ships a Server 2008 R2
   `vioinput` driver. `/IMAGE/NAME` selects `Windows Server 2008 R2 SERVERSTANDARD` on the
   multi-edition media.
+- Omit `ProductKey` from `UserData` on the Server 2016, 2019, and 2022 evaluation media:
+  the empty `<Key/>` that the Server 2025 and Windows 11 answers tolerate makes setup abort
+  at "Setup is starting" with "Windows cannot find the Microsoft Software License Terms".
+  Select the edition by `/IMAGE/INDEX` 2 alone, as these three examples now do.
 
 ## How the tests were run
 
@@ -132,6 +155,14 @@ rendered VM spec for each). The Server 2012 R2 template was also instantiated en
 that cloned the golden DataSource into an 80 GiB root disk, booted to the Server Manager
 desktop, applied the shared `windows2k12r2-answer` ConfigMap, obtained 10.0.2.2/24, and
 connected the guest agent. The test VM and template objects were removed afterwards.
+
+The Server 2016, 2019, and 2022 templates were instantiated end to end on 2026-12-23:
+each `virtctl template process -p NAME=verify-<sku> --create` VM cloned its golden
+DataSource into an 80 GiB root disk, booted unattended to the Server Manager desktop with
+its answer ConfigMap's computer name, expanded its NTFS partition to 77.7 GiB, talked on
+the masquerade network, and connected guest agent 110.2.3; `virtctl guestosinfo` reported
+`Windows Server <year> Standard Evaluation` with Administrator logged in. The test VMs,
+their disks, and the template objects were removed afterwards.
 
 For a server-side validation:
 

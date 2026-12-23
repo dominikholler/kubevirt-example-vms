@@ -6,8 +6,8 @@ the example. Failure modes are in `docs/testing.md`.
 
 ## Prerequisites
 
-- UEFI guests (Windows 11, Server 2025) wait at `Press any key to boot from CD or DVD` for about
-  5 seconds ([background](https://learn.microsoft.com/en-us/archive/blogs/jhoward/hyper-v-generation-2-virtual-machines-part-9)).
+- UEFI guests (Windows 11, Server 2016 and later) wait at `Press any key to boot from CD or DVD` for
+  about 5 seconds ([background](https://learn.microsoft.com/en-us/archive/blogs/jhoward/hyper-v-generation-2-virtual-machines-part-9)).
   You send the key yourself, so do not ask the user. BIOS guests need no input.
 - Cluster access: if you were given a kubeconfig, `export KUBECONFIG=/path/to/kubeconfig` once. Its
   current-context namespace may not exist, so always pass `-n $NS` to `oc get` and `virtctl`.
